@@ -2045,7 +2045,7 @@ handleCategoryChange();
         function uploadSingleAssetPDFToDrive(assetId) {
             const asset = assets.find(a => a.id === assetId);
             if (!asset) return;
-            const webhookUrl = localStorage.getItem(GSHEET_URL_KEY);
+            const webhookUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
             if (!webhookUrl) {
                 openSheetSyncModal();
                 showToast('Atur URL Google Apps Script terlebih dahulu untuk menyimpan PDF ke Google Drive.', 'warning');
@@ -3021,7 +3021,7 @@ ${asset.category === 'Kendaraan' ? ((asset.merk || '-') + (asset.model ? '<br><s
         }
 
         async function pushAssetToGoogleSheet(asset, hasPdfUpload = false) {
-            const webhookUrl = localStorage.getItem(GSHEET_URL_KEY);
+            const webhookUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
             if (!webhookUrl) {
                 if (hasPdfUpload) {
                     showToast('PDF tersimpan di aplikasi. Hubungkan URL Apps Script di menu "Sheet & Drive" untuk auto-upload ke Google Drive.', 'info');
@@ -3048,6 +3048,7 @@ if (!res.ok) {
                 }
             } catch (err) {
                 console.warn('Google Sheet & Drive sync warning:', err);
+				                showToast('Data tersimpan di web, tetapi gagal dikirim ke Google Sheet. Coba Simpan ulang.', 'warning');
             }
         }
 
