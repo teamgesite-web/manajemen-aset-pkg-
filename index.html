@@ -3040,6 +3040,18 @@ if (!res.ok) {
     return;
 }
 // opsional: res.driveUrl berisi link PDF di Drive, res.action = "updated" / "appended"
+				                if (res.driveUrl && asset.id) {
+                    const target = assets.find(x => x.id === asset.id);
+                    if (target && target.pdfDriveUrl !== res.driveUrl) {
+                        target.pdfDriveUrl = res.driveUrl;
+                        saveAssetsToStorage();
+                        try {
+                            await firebase.database().ref('peta_aset/' + asset.id + '/pdfDriveUrl').set(res.driveUrl);
+                        } catch (e) { console.warn('Gagal simpan link PDF ke Firebase:', e); }
+                        renderAll();
+                        if (selectedAssetId === asset.id) openAssetDetail(asset.id);
+                    }
+                }
                 document.getElementById('last-sync-text').textContent = hasPdfUpload
                     ? `PDF & Data terkirim (${new Date().toLocaleTimeString('id-ID')})`
                     : `Synced (${new Date().toLocaleTimeString('id-ID')})`;
