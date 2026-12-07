@@ -1,0 +1,14 @@
+{
+  "name": "Aset Pesona Kahuripan",
+  "short_name": "Aset Pesona",
+  "description": "Sistem Manajemen Aset & GIS Pesona Kahuripan",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
